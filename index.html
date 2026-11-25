@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beatlele - Adivinhe os Beatles</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Menu Principal -->
+        <div id="menu-principal" class="menu-principal">
+            <h1 class="logo">🎸 Beatlele</h1>
+            <p class="subtitulo">Adivinhe os Beatles - Um jogo diário para fãs</p>
+            
+            <div class="botoes-menu">
+                <button class="btn-modo btn-classico" onclick="iniciarModoClassico()">
+                    🎵 Modo Clássico<br><small>Adivinhe a Música</small>
+                </button>
+                <button class="btn-modo btn-album" onclick="iniciarModoAlbum()">
+                    💿 Modo Álbum<br><small>Adivinhe a Capa</small>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modo Clássico -->
+        <div id="modo-clasico" class="modo-clasico">
+            <button class="btn-voltar" onclick="voltarMenu()">← Voltar ao Menu</button>
+            <h2 class="titulo-modo">🎵 Adivinhe a Música</h2>
+            
+            <div class="grid-dicas" id="grid-dicas"></div>
+
+            <input type="text" id="input-musica" class="input-tentativa" placeholder="Digite o nome da música..." list="lista-musicas" autocomplete="off">
+            <datalist id="lista-musicas"></datalist>
+            
+            <button class="btn-tentar" id="btn-tentar" onclick="fazerTentativa()">Tentar</button>
+        </div>
+
+        <!-- Modo Álbum -->
+        <div id="modo-album" class="modo-album">
+            <button class="btn-voltar" onclick="voltarMenu()">← Voltar ao Menu</button>
+            <h2 class="titulo-modo">💿 Adivinhe o Álbum</h2>
+            
+            <div class="album-container">
+                <div class="album-imagem" id="album-imagem">
+                    <img id="album-img" src="" alt="Álbum">
+                </div>
+                
+                <p class="tentativas-info">Tentativa <span id="tentativa-atual">1</span> de 5</p>
+                <input type="text" id="input-album" class="input-tentativa" placeholder="Digite o nome do álbum..." list="lista-albuns" autocomplete="off">
+                <datalist id="lista-albuns"></datalist>
+                
+                <button class="btn-tentar" id="btn-tentar-album" onclick="fazerTentativaAlbum()">Tentar</button>
+                
+                <div id="resultado-album"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
