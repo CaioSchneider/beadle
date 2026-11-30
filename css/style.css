@@ -116,7 +116,7 @@ body {
     margin-bottom: 30px;
 }
 
-/* ✅ LAYOUT BASE: SEMPRE 7 colunas (nome + 6 dicas) */
+/* ✅ LAYOUT BASE: 7 colunas (nome + 6 dicas) */
 .linha-tentativa {
     display: grid;
     grid-template-columns: 1.3fr repeat(6, 1fr);
@@ -256,7 +256,7 @@ body {
 .resultado-acertou { background: #2ecc71; color: white; }
 .resultado-errou { background: #e74c3c; color: white; }
 
-/* 📱 Só quebra em telas MUITO pequenas (celular) */
+/* 📱 Só quebra em telas MUITO pequenas */
 @media (max-width: 700px) {
     .linha-tentativa {
         grid-template-columns: repeat(2, 1fr);
