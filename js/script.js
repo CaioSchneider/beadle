@@ -11,22 +11,18 @@ let maxTentativasAlbum = 5;
 
 // ============================================================
 // GERADOR PSEUDO-ALEATÓRIO DETERMINÍSTICO (LCG)
-// Garante que TODO MUNDO no mesmo dia veja a mesma música,
-// mas a ordem muda completamente a cada dia (sem agrupar por álbum).
 // ============================================================
 function criarRNG(seed) {
-    let s = seed >>> 0; // converte para unsigned 32-bit
+    let s = seed >>> 0;
     return function() {
-        // Linear Congruential Generator (parâmetros do glibc)
         s = (s * 1103515245 + 12345) >>> 0;
-        return (s >>> 16) / 32768; // retorna valor entre 0 e 1
+        return (s >>> 16) / 32768;
     };
 }
 
 function embaralharDeterministico(array, seed) {
     const rng = criarRNG(seed);
-    const arr = [...array]; // cópia para não mutar o original
-    // Fisher-Yates shuffle
+    const arr = [...array];
     for (let i = arr.length - 1; i > 0; i--) {
         const j = Math.floor(rng() * (i + 1));
         [arr[i], arr[j]] = [arr[j], arr[i]];
@@ -45,7 +41,6 @@ async function carregarDados() {
         
         selecionarDoDia();
         
-        // Adicionar eventos de input para filtrar datalist em tempo real
         const inputMusica = document.getElementById('input-musica');
         const inputAlbum = document.getElementById('input-album');
         
@@ -66,18 +61,15 @@ async function carregarDados() {
     }
 }
 
-// Selecionar música/álbum do dia com embaralhamento determinístico
+// Selecionar música/álbum do dia
 function selecionarDoDia() {
     const hoje = new Date();
-    // Cria um seed único para o dia (YYYYMMDD como número)
     const seed = hoje.getFullYear() * 10000 + (hoje.getMonth() + 1) * 100 + hoje.getDate();
     
-    // Embaralha as músicas de forma determinística baseada na data
     const musicasEmbaralhadas = embaralharDeterministico(musicas, seed);
     musicaDoDia = musicasEmbaralhadas[0];
     
-    // Embaralha os álbuns também (com seed diferente para não coincidir)
-    const albunsEmbaralhados = embaralharDeterministico(albuns, seed + 7919); // número primo para variar
+    const albunsEmbaralhados = embaralharDeterministico(albuns, seed + 7919);
     albumDoDia = albunsEmbaralhados[0];
     
     console.log('🎵 Música do dia:', musicaDoDia.titulo);
@@ -131,17 +123,14 @@ function fazerTentativa() {
 
     tentativas++;
     
-    // Cria a linha única com nome da música + 6 dicas
     const linha = document.createElement('div');
     linha.className = 'linha-tentativa';
     
-    // Coluna 1: Nome da música chutada
     const celulaNome = document.createElement('div');
     celulaNome.className = 'celula-nome';
     celulaNome.textContent = musicaTentativa.titulo;
     linha.appendChild(celulaNome);
     
-    // Colunas 2-7: As 6 dicas
     linha.appendChild(criarDica('Compositor', musicaTentativa.compositor, musicaDoDia.compositor, 'texto'));
     linha.appendChild(criarDica('Ano', musicaTentativa.ano, musicaDoDia.ano, 'numero'));
     linha.appendChild(criarDica('Parada UK', musicaTentativa.parada_uk, musicaDoDia.parada_uk, 'numero'));
@@ -154,7 +143,6 @@ function fazerTentativa() {
     input.value = '';
     document.getElementById('lista-musicas').innerHTML = '';
     
-    // Verificar se acertou (tentativas ilimitadas)
     if (musicaTentativa.titulo === musicaDoDia.titulo) {
         document.getElementById('btn-tentar').disabled = true;
         setTimeout(() => {
@@ -232,14 +220,12 @@ function fazerTentativaAlbum() {
         return;
     }
 
-    // Normaliza para comparação (remove acentos, minúsculas, caracteres especiais)
     const normalizar = (str) => str
         .toLowerCase()
         .normalize("NFD")
         .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9\s]/g, "");
     
-    // COMPARA COM O ÁLBUM DO DIA
     const acertou = normalizar(albumTentativa) === normalizar(albumDoDia.nome);
 
     tentativasAlbum++;
@@ -305,5 +291,3 @@ function preencherListaAlbuns(filtro = '') {
 
 // Inicializar
 carregarDados();
-
-
