@@ -271,3 +271,10 @@ function preencherListaAlbuns(filtro) {
     
     albunsFiltrados.forEach(a => {
         const option = document.createElement('option');
+        option.value = a.nome;
+        datalist.appendChild(option);
+    });
+}
+
+// Inicializar
+carregarDados();
