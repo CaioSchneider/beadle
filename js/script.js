@@ -9,9 +9,7 @@ let tentativas = 0;
 let tentativasAlbum = 0;
 let maxTentativasAlbum = 5;
 
-// ============================================================
-// GERADOR PSEUDO-ALEATÓRIO DETERMINÍSTICO (LCG)
-// ============================================================
+// Gerador pseudo-aleatório determinístico
 function criarRNG(seed) {
     let s = seed >>> 0;
     return function() {
@@ -61,7 +59,6 @@ async function carregarDados() {
     }
 }
 
-// Selecionar música/álbum do dia
 function selecionarDoDia() {
     const hoje = new Date();
     const seed = hoje.getFullYear() * 10000 + (hoje.getMonth() + 1) * 100 + hoje.getDate();
@@ -72,11 +69,10 @@ function selecionarDoDia() {
     const albunsEmbaralhados = embaralharDeterministico(albuns, seed + 7919);
     albumDoDia = albunsEmbaralhados[0];
     
-    console.log('🎵 Música do dia:', musicaDoDia.titulo);
-    console.log('💿 Álbum do dia:', albumDoDia.nome);
+    console.log('Musica do dia:', musicaDoDia.titulo);
+    console.log('Album do dia:', albumDoDia.nome);
 }
 
-// Navegação
 function voltarMenu() {
     document.getElementById('menu-principal').style.display = 'block';
     document.getElementById('modo-clasico').classList.remove('ativo');
@@ -104,7 +100,6 @@ function iniciarModoAlbum() {
     document.getElementById('lista-albuns').innerHTML = '';
 }
 
-// Lógica do Modo Clássico
 function fazerTentativa() {
     const input = document.getElementById('input-musica');
     const tituloTentativa = input.value.trim();
@@ -146,7 +141,7 @@ function fazerTentativa() {
     if (musicaTentativa.titulo === musicaDoDia.titulo) {
         document.getElementById('btn-tentar').disabled = true;
         setTimeout(() => {
-            alert(`🎉 Parabéns! Você acertou em ${tentativas} tentativa(s)! A música era: ${musicaDoDia.titulo}`);
+            alert('Parabéns! Você acertou em ' + tentativas + ' tentativa(s)! A música era: ' + musicaDoDia.titulo);
         }, 500);
     }
 }
@@ -182,33 +177,33 @@ function criarDica(label, valorTentativa, valorCorreto, tipo) {
         }
     }
     
-    div.className = `dica ${cor}`;
+    div.className = 'dica ' + cor;
     
     let valorDisplay = valorTentativa;
     if (Array.isArray(valorTentativa)) {
         valorDisplay = valorTentativa.join(', ');
     } else if (label === 'Duração') {
-        valorDisplay = `${valorTentativa}s`;
+        valorDisplay = valorTentativa + 's';
     }
     
-    div.innerHTML = `
-        <div class="dica-label">${label}</div>
-        <div class="dica-valor">${valorDisplay} <span class="dica-seta">${seta}</span></div>
-    `;
+    div.innerHTML = '<div class="dica-label">' + label + '</div><div class="dica-valor">' + valorDisplay + ' <span class="dica-seta">' + seta + '</span></div>';
     
     return div;
 }
 
-// Lógica do Modo Álbum
 function atualizarZoomAlbum() {
     const img = document.getElementById('album-img');
     img.src = albumDoDia.imagem;
     
     const zoom = Math.max(10, 100 - (tentativasAlbum * 20));
-    img.style.transform = `scale(${zoom / 100})`;
+    img.style.transform = 'scale(' + (zoom / 100) + ')';
     
     document.getElementById('tentativa-atual').textContent = tentativasAlbum + 1;
-    document.getElementById('album-tipo').textContent = `${albumDoDia.tipo} • ${albumDoDia.ano}`;
+    
+    const albumTipoEl = document.getElementById('album-tipo');
+    if (albumTipoEl) {
+        albumTipoEl.textContent = albumDoDia.tipo + ' • ' + albumDoDia.ano;
+    }
 }
 
 function fazerTentativaAlbum() {
@@ -232,19 +227,11 @@ function fazerTentativaAlbum() {
     
     if (acertou) {
         document.getElementById('btn-tentar-album').disabled = true;
-        document.getElementById('resultado-album').innerHTML = `
-            <div class="resultado resultado-acertou">
-                🎉 Acertou! Era: ${albumDoDia.nome} (${albumDoDia.tipo}, ${albumDoDia.ano})
-            </div>
-        `;
+        document.getElementById('resultado-album').innerHTML = '<div class="resultado resultado-acertou">Acertou! Era: ' + albumDoDia.nome + ' (' + albumDoDia.tipo + ', ' + albumDoDia.ano + ')</div>';
         document.getElementById('album-img').style.transform = 'scale(1)';
     } else if (tentativasAlbum >= maxTentativasAlbum) {
         document.getElementById('btn-tentar-album').disabled = true;
-        document.getElementById('resultado-album').innerHTML = `
-            <div class="resultado resultado-errou">
-                😔 Você esgotou as tentativas! Era: ${albumDoDia.nome} (${albumDoDia.tipo})
-            </div>
-        `;
+        document.getElementById('resultado-album').innerHTML = '<div class="resultado resultado-errou">Você esgotou as tentativas! Era: ' + albumDoDia.nome + ' (' + albumDoDia.tipo + ')</div>';
         document.getElementById('album-img').style.transform = 'scale(1)';
     } else {
         atualizarZoomAlbum();
@@ -253,8 +240,8 @@ function fazerTentativaAlbum() {
     }
 }
 
-// Preencher lista de músicas apenas quando digitar
-function preencherListaMusicas(filtro = '') {
+function preencherListaMusicas(filtro) {
+    filtro = filtro || '';
     const datalist = document.getElementById('lista-musicas');
     datalist.innerHTML = '';
     
@@ -271,8 +258,8 @@ function preencherListaMusicas(filtro = '') {
     });
 }
 
-// Preencher lista de álbuns apenas quando digitar
-function preencherListaAlbuns(filtro = '') {
+function preencherListaAlbuns(filtro) {
+    filtro = filtro || '';
     const datalist = document.getElementById('lista-albuns');
     datalist.innerHTML = '';
     
@@ -284,10 +271,3 @@ function preencherListaAlbuns(filtro = '') {
     
     albunsFiltrados.forEach(a => {
         const option = document.createElement('option');
-        option.value = a.nome;
-        datalist.appendChild(option);
-    });
-}
-
-// Inicializar
-carregarDados();
